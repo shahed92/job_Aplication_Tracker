@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job Application Tracker</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -17,13 +18,35 @@
       
       <select id="status">
         <option value="Applied">Applied</option>
-        <option value="Interview">Interviewed</option>
+        <option value="Interview">Interview</option>
+        <option>Screening</option>
+        <option>Assessment</option>
+        <option>Under review</option>
+        <option>Offer</option>
+        <option>Withdrawn</option>
+        <option>Incomplete</option>
         <option value="Rejected">Rejected</option>
       </select>
 
-      <button id ='btn'type="submit">Add Application</button>
+      <input id="action" placeholder="Next action" aria-label="Next action">
+      <label>Due date (ET) <input id="due" type="date"></label>
+      <input id="interview" placeholder="Interview date / time (ET)" aria-label="Interview date and time">
+      <input id="assessment" placeholder="Assessment details" aria-label="Assessment details">
+      <button id="btn" type="submit">Add Application</button>
     </form>
 
+    <section id="sync">
+      <strong>Gmail updates</strong>
+      <div id="local" hidden>
+        <button id="connect">Connect Gmail</button>
+        <button id="refresh">Sync now</button>
+        <button id="disconnect">Disconnect</button>
+        <small>Checks every 15 minutes while open. Verify detected dates in Gmail.</small>
+      </div>
+      <button id="backup">Export for local tracker</button>
+      <label>Import tracker file <input type="file" id="import" accept=".json"></label>
+      <p role="status" id="notice">For automatic Gmail sync, use the local version described in the repository README.</p>
+    </section>
     <!-- Filter -->
     <div class="filter">
         <button id="sheetjsexport"><b>Export as XLSX</b></button>
@@ -31,33 +54,32 @@
         <option value="All">All</option>
         <option value="Applied">Applied</option>
         <option value="Interview">Interview</option>
+        <option>Screening</option>
+        <option>Assessment</option>
+        <option>Under review</option>
+        <option>Offer</option>
+        <option>Withdrawn</option>
+        <option>Incomplete</option>
         <option value="Rejected">Rejected</option>
       </select>
     </div>
 
     <!-- Table -->
-    <table>
+    <div class="scroll"><table>
       <thead>
         <tr>
           <th>Company</th>
           <th>Role</th>
           <th>Status</th>
+          <th>Next action</th>
+          <th>Due (ET)</th>
+          <th>Assessment</th>
+          <th>Interview (ET)</th>
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody id="jobList">
-        <!-- JS will insert rows here -->
-         <tr>
-    <!-- <td>Google</td>
-    <td>Frontend Developer Intern</td>
-    <td>Applied</td>
-    <td>
-      <button class="action-btn edit">Edit</button>
-      <button class="action-btn delete">Delete</button>
-    </td> -->
-  </tr>
-      </tbody>
-    </table>
+      <tbody id="jobList"></tbody>
+    </table></div>
     
   </div>
 
