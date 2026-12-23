@@ -107,3 +107,20 @@ tbody tr:nth-child(even) {
   border-radius: 5px;
   cursor: pointer;
 }
+
+.container { max-width: 1240px; }
+.scroll { overflow-x:auto; clear:both }
+form > * { min-width:0 }
+#sync { background:#eef5ff; padding:16px; margin:16px 0; border-radius:8px; }
+#sync label { display:block; margin-top:12px }
+#notice { font-size:14px; margin-bottom:0; color:#25486e }
+td { min-width:105px; max-width:300px; overflow-wrap:anywhere; text-align:left; font-size:14px }
+td:nth-child(4) { min-width:185px }
+.urgent { font-weight:bold; color:#a12216 }
+td a { display:block; margin-top:6px }
+@media(max-width:760px){
+  body {padding:0}
+  .container {padding:12px}
+  form {grid-template-columns:1fr}
+  h1 {font-size:24px}
+}
